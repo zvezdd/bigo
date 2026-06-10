@@ -40,7 +40,7 @@ export default function HackathonPage() {
       </header>
 
       <main className="container hk-main">
-        <p className="section-label hk-label">Haiku Hackathon · Almaty · Satbayev University</p>
+        <p className="section-label hk-label">Haiku Hackathon · Almaty · Satbayev University · AlmatyHub</p>
         <h1 className="hk-title">Сдача чекпоинтов</h1>
         <p className="hk-intro">
           Три чекпоинта — три дедлайна. Каждый следующий открывается после сдачи предыдущего.
