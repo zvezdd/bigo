@@ -2,7 +2,6 @@ import AnimateIn from './AnimateIn';
 
 const TEAM = [
   { name: 'Ibrahim Mukan', role: 'Founder' },
-  { name: 'Ratmir Oliza', role: 'PR Management' },
   { name: 'Temirlan Kurmet', role: 'Logistics Manager' },
   { name: 'Adi Karimzhan', role: 'Logistics Manager' },
   { name: 'Kaisar Nurlan', role: 'Tech Support' },
