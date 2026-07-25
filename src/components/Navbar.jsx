@@ -5,7 +5,6 @@ const LINKS = [
   { label: 'Events', href: '#events' },
   { label: 'Team', href: '#team' },
   { label: 'Contact', href: '#join' },
-  { label: 'Hackathon', href: '#/hackathon' },
 ];
 
 export default function Navbar() {

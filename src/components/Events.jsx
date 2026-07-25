@@ -1,6 +1,10 @@
+import { useState } from 'react';
 import AnimateIn from './AnimateIn';
+import HaikuGallery from './HaikuGallery';
 
 export default function Events() {
+  const [galleryOpen, setGalleryOpen] = useState(false);
+
   return (
     <section className="section events" id="events">
       <div className="container">
@@ -24,21 +28,36 @@ export default function Events() {
             </p>
           </AnimateIn>
 
-          <AnimateIn className="event-card event-card--upcoming" delay={200}>
-            <div className="event-card__header">
-              <span className="event-card__badge event-card__badge--upcoming">Live Now</span>
-              <time className="event-card__date" dateTime="2026-06">
-                June 11–12, 2026
-              </time>
+          <AnimateIn
+            className={`event-card event-card--upcoming${galleryOpen ? ' event-card--expanded' : ''}`}
+            delay={200}
+          >
+            <button
+              type="button"
+              className="event-card__button"
+              onClick={() => setGalleryOpen((v) => !v)}
+              aria-expanded={galleryOpen}
+              aria-controls="haiku-gallery"
+            >
+              <div className="event-card__header">
+                <span className="event-card__badge event-card__badge--done">COMPLETED</span>
+                <time className="event-card__date" dateTime="2026-06">
+                  June 11–12, 2026
+                </time>
+              </div>
+              <h3 className="event-card__title">Haiku Hackathon</h3>
+              <p className="event-card__desc">
+                A hackathon at Satbayev University, Almaty. Teams built, iterated, and pitched
+                over two days — cash prizes for the top three.
+              </p>
+              <span className="event-card__link event-card__link--toggle">
+                {galleryOpen ? 'Hide gallery ↑' : 'View gallery ↓'}
+              </span>
+            </button>
+
+            <div id="haiku-gallery">
+              <HaikuGallery open={galleryOpen} />
             </div>
-            <h3 className="event-card__title">Haiku Hackathon</h3>
-            <p className="event-card__desc">
-              A hackathon at Satbayev University, Almaty. Teams build, iterate, and present —
-              three checkpoints, three deadlines.
-            </p>
-            <a href="#/hackathon" className="event-card__link">
-              Checkpoint submissions →
-            </a>
           </AnimateIn>
         </div>
       </div>
